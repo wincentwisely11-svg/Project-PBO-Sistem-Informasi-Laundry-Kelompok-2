@@ -1,6 +1,7 @@
 package dao;
 import java.sql.*;
 import java.util.Scanner;
+import model.User;
 
 // Letakkan file ini di folder src, sejajar dengan App.java dan util.java.
 // Koneksi memakai util.url, sama seperti di App.java.
@@ -14,8 +15,12 @@ public class userdao {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM sistemlaundrydb.user ORDER BY id_user");
             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                System.out.println("| " + rs.getString("id_user") + " | " + rs.getString("nama") + " | "
-                        + rs.getString("username") + " | " + rs.getString("password") + " |");
+                User u = new User(
+                        rs.getString("id_user"),
+                        rs.getString("nama"),
+                        rs.getString("username"),
+                        rs.getString("password"));
+                System.out.println(u);
             }
         } catch (SQLException ex) {
             System.err.println("Akses database gagal: " + ex.getSQLState() + " - " + ex.getMessage());
@@ -31,10 +36,12 @@ public class userdao {
             ps.setString(1, id_user);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                System.out.println("ID       : " + rs.getString("id_user"));
-                System.out.println("Nama     : " + rs.getString("nama"));
-                System.out.println("Username : " + rs.getString("username"));
-                System.out.println("Password : " + rs.getString("password"));
+                User u = new User(
+                        rs.getString("id_user"),
+                        rs.getString("nama"),
+                        rs.getString("username"),
+                        rs.getString("password"));
+                u.tampilkanData();
             } else {
                 System.out.println("User dengan ID " + id_user + " tidak ditemukan.");
             }
