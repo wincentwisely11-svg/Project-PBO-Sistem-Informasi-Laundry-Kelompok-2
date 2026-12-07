@@ -1,3 +1,5 @@
+package model;
+
 public class Layanan {
     private String kodeLayanan;
     private String namaLayanan;
@@ -42,5 +44,18 @@ public class Layanan {
     public void setEstimasiPengerjaan(int estimasiPengerjaan) {
         EstimasiPengerjaan = estimasiPengerjaan;
     }
-}
 
+    @Override
+    public String toString() {
+        return "| " + kodeLayanan + " | " + namaLayanan + " | " + tarif + " | " + satuan + " | " + EstimasiPengerjaan + " hari |";
+    }
+
+    // Menampilkan data satu layanan (beberapa baris)
+    public void tampilkanData() {
+        System.out.println("Kode      : " + kodeLayanan);
+        System.out.println("Nama      : " + namaLayanan);
+        System.out.println("Tarif     : " + tarif);
+        System.out.println("Satuan    : " + satuan);
+        System.out.println("Estimasi  : " + EstimasiPengerjaan + " hari");
+    }
+}
