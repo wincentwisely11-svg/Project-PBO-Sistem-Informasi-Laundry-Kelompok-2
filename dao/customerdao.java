@@ -1,7 +1,7 @@
 package dao;
-
 import java.sql.*;
 import java.util.Scanner;
+import model.Pelanggan;
 
 public class customerdao {
 
@@ -16,12 +16,12 @@ public class customerdao {
             ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                System.out.println(
-                    "| " + rs.getString("id_pelanggan") +
-                    " | " + rs.getString("nama") +
-                    " | " + rs.getString("no_telepon") +
-                    " | " + rs.getString("alamat") + " |"
-                );
+                Pelanggan p = new Pelanggan(
+                    rs.getString("id_pelanggan"),
+                    rs.getString("nama"),
+                    rs.getString("no_telepon"),
+                    rs.getString("alamat"));
+                System.out.println(p);
             }
 
         } catch (SQLException ex) {
@@ -41,10 +41,12 @@ public class customerdao {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                System.out.println("ID Pelanggan : " + rs.getString("id_pelanggan"));
-                System.out.println("Nama         : " + rs.getString("nama"));
-                System.out.println("No. Telepon  : " + rs.getString("no_telepon"));
-                System.out.println("Alamat       : " + rs.getString("alamat"));
+                Pelanggan p = new Pelanggan(
+                    rs.getString("id_pelanggan"),
+                    rs.getString("nama"),
+                    rs.getString("no_telepon"),
+                    rs.getString("alamat"));
+                p.tampilkanData();
             } else {
                 System.out.println("Pelanggan dengan ID " + id_pelanggan + " tidak ditemukan.");
             }
