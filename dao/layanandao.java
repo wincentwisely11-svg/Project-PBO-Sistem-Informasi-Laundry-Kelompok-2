@@ -1,6 +1,7 @@
 package dao;
 import java.sql.*;
 import java.util.Scanner;
+import model.Layanan;
 
 // Letakkan file ini di folder src, sejajar dengan App.java, util.java, dan UserDAO.java.
 // Koneksi memakai util.url, sama seperti di UserDAO.
@@ -14,9 +15,13 @@ public class layanandao {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM sistemlaundrydb.layanan ORDER BY kode_layanan");
             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                System.out.println("| " + rs.getString("kode_layanan") + " | " + rs.getString("nama_layanan") + " | "
-                        + rs.getDouble("tarif") + " | " + rs.getString("satuan") + " | "
-                        + rs.getInt("estimasi_pengerjaan") + " hari |");
+                Layanan l = new Layanan(
+                        rs.getString("kode_layanan"),
+                        rs.getString("nama_layanan"),
+                        rs.getDouble("tarif"),
+                        rs.getString("satuan"),
+                        rs.getInt("estimasi_pengerjaan"));
+                System.out.println(l);
             }
         } catch (SQLException ex) {
             System.err.println("Akses database gagal: " + ex.getSQLState() + " - " + ex.getMessage());
@@ -32,11 +37,13 @@ public class layanandao {
             ps.setString(1, kode_layanan);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                System.out.println("Kode      : " + rs.getString("kode_layanan"));
-                System.out.println("Nama      : " + rs.getString("nama_layanan"));
-                System.out.println("Tarif     : " + rs.getDouble("tarif"));
-                System.out.println("Satuan    : " + rs.getString("satuan"));
-                System.out.println("Estimasi  : " + rs.getInt("estimasi_pengerjaan") + " hari");
+                Layanan l = new Layanan(
+                        rs.getString("kode_layanan"),
+                        rs.getString("nama_layanan"),
+                        rs.getDouble("tarif"),
+                        rs.getString("satuan"),
+                        rs.getInt("estimasi_pengerjaan"));
+                l.tampilkanData();
             } else {
                 System.out.println("Layanan dengan kode " + kode_layanan + " tidak ditemukan.");
             }
@@ -57,9 +64,13 @@ public class layanandao {
             System.out.println("| kode_layanan | nama_layanan | tarif | satuan | estimasi_pengerjaan |");
             while (rs.next()) {
                 ada = true;
-                System.out.println("| " + rs.getString("kode_layanan") + " | " + rs.getString("nama_layanan") + " | "
-                        + rs.getDouble("tarif") + " | " + rs.getString("satuan") + " | "
-                        + rs.getInt("estimasi_pengerjaan") + " hari |");
+                Layanan l = new Layanan(
+                        rs.getString("kode_layanan"),
+                        rs.getString("nama_layanan"),
+                        rs.getDouble("tarif"),
+                        rs.getString("satuan"),
+                        rs.getInt("estimasi_pengerjaan"));
+                System.out.println(l);
             }
             if (!ada) System.out.println("Tidak ada layanan yang namanya mengandung '" + kata + "'.");
         } catch (SQLException ex) {
