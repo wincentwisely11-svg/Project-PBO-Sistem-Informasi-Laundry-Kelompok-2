@@ -1,3 +1,5 @@
+package model;
+
 public class DetailTransaksi {
     private String idDetail;
     private String idTransaksi;
@@ -61,5 +63,10 @@ public class DetailTransaksi {
 
     public void setSubtotal(double subtotal) {
         this.subtotal = subtotal;
+    }
+
+    @Override
+    public String toString() {
+        return "| " + idDetail + " | " + idTransaksi + " | " + kodeLayanan + " | " + jumlah + " | " + hargaSatuan + " | " + subtotal + " |";
     }
 }
