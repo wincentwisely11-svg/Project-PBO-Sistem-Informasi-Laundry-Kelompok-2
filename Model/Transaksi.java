@@ -1,16 +1,18 @@
-public class Transaksi{
+package model;
+
+public class Transaksi {
     private String idTransaksi;
     private String tanggal;
     private String idPelanggan;
-    private String idAdmin;
+    private String idUser;
     private double totalBayar;
     private String statusBayar;
-    
-    public Transaksi(String idTransaksi, String tanggal, String idPelanggan, String idAdmin, double totalBayar, String statusBayar) {
+
+    public Transaksi(String idTransaksi, String tanggal, String idPelanggan, String idUser, double totalBayar, String statusBayar) {
         this.idTransaksi = idTransaksi;
         this.tanggal = tanggal;
         this.idPelanggan = idPelanggan;
-        this.idAdmin = idAdmin;
+        this.idUser = idUser;
         this.totalBayar = totalBayar;
         this.statusBayar = statusBayar;
     }
@@ -39,12 +41,12 @@ public class Transaksi{
         this.idPelanggan = idPelanggan;
     }
 
-    public String getIdAdmin() {
-        return idAdmin;
+    public String getIdUser() {
+        return idUser;
     }
 
-    public void setIdAdmin(String idAdmin) {
-        this.idAdmin = idAdmin;
+    public void setIdUser(String idUser) {
+        this.idUser = idUser;
     }
 
     public double getTotalBayar() {
@@ -61,5 +63,10 @@ public class Transaksi{
 
     public void setStatusBayar(String statusBayar) {
         this.statusBayar = statusBayar;
+    }
+
+    @Override
+    public String toString() {
+        return "| " + idTransaksi + " | " + tanggal + " | " + idPelanggan + " | " + idUser + " | " + totalBayar + " | " + statusBayar + " |";
     }
 }
