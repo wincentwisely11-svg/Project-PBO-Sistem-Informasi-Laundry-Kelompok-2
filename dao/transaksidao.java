@@ -1,6 +1,7 @@
 package dao;
 import java.sql.*;
 import java.util.Scanner;
+import model.Transaksi;
 
 public class transaksidao {
 
@@ -12,9 +13,14 @@ public class transaksidao {
             PreparedStatement ps = con.prepareStatement("SELECT * FROM sistemlaundrydb.transaksi ORDER BY id_transaksi");
             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                System.out.println("| " + rs.getString("id_transaksi") + " | " + rs.getString("tanggal") + " | "
-                        + rs.getString("id_pelanggan") + " | " + rs.getString("id_user") + " | "
-                        + rs.getDouble("total_bayar") + " | " + rs.getString("status_bayar") + " |");
+                Transaksi t = new Transaksi(
+                        rs.getString("id_transaksi"),
+                        rs.getString("tanggal"),
+                        rs.getString("id_pelanggan"),
+                        rs.getString("id_user"),
+                        rs.getDouble("total_bayar"),
+                        rs.getString("status_bayar"));
+                System.out.println(t);
             }
         } catch (SQLException ex) {
             System.err.println("Akses database gagal: " + ex.getSQLState() + " - " + ex.getMessage());
