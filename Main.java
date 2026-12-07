@@ -11,10 +11,9 @@ public class Main {
             System.out.println("==================================");
             System.out.println("        SISTEM INFORMASI LAUNDRY  ");
             System.out.println("==================================");
-            System.out.println("1. Data Pelanggan");
-            System.out.println("2. Data Layanan");
-            System.out.println("3. Transaksi Baru");
-            System.out.println("4. Riwayat Transaksi");
+            System.out.println("1. Menu Pelanggan");
+            System.out.println("2. Menu Layanan");
+            System.out.println("3. Menu Transaksi");
             System.out.println("0. Keluar");
             System.out.println("----------------------------------");
             System.out.print("Pilih menu : ");
@@ -24,16 +23,13 @@ public class Main {
             // ===== Proses pilihan =====
             switch (pilihan) {
                 case 1:
-                    customerdao.menuUser(input);
+                    customerdao.menuPelanggan(input);
                     break;
                 case 2:
                     layanandao.menuLayanan(input); 
                     break;
                 case 3:
-                    System.out.println("[Menu Transaksi Baru - belum dibuat]");
-                    break;
-                case 4:
-                    System.out.println("[Menu Riwayat Transaksi - belum dibuat]");
+                    transaksidao.menuTransaksi(input);
                     break;
                 case 0:
                     System.out.println("Terima kasih, program selesai.");
