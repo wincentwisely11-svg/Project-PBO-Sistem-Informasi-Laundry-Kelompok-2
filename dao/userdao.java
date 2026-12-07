@@ -3,9 +3,9 @@ import java.sql.*;
 import java.util.Scanner;
 import model.User;
 
-// Letakkan file ini di folder src, sejajar dengan App.java dan util.java.
-// Koneksi memakai util.url, sama seperti di App.java.
 public class userdao {
+
+    public static final String ADMIN_ID = "USR001";
 
     // ===== Menampilkan semua user =====
     public static void tampilDataUser(){
@@ -116,20 +116,37 @@ public class userdao {
         }
     }
 
-    // ===== Login: true kalau username dan password cocok =====
-    public static boolean login(String username, String password){
+    // ===== Login: mengembalikan objek User kalau username dan password cocok, null kalau salah =====
+    public static User loginUser(String username, String password){
         try (
             Connection con = DriverManager.getConnection(util.url);
             PreparedStatement ps = con.prepareStatement(
         "SELECT * FROM sistemlaundrydb.user WHERE username = ? AND password = ?")) {
             ps.setString(1, username);
             ps.setString(2, password);
-            ResultSet rs = ps.executeQuery();
-            return rs.next();
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new User(
+                            rs.getString("id_user"),
+                            rs.getString("nama"),
+                            rs.getString("username"),
+                            rs.getString("password"));
+                }
+            }
         } catch (SQLException ex) {
             System.err.println("Akses database gagal: " + ex.getSQLState() + " - " + ex.getMessage());
-            return false;
         }
+        return null;
+    }
+
+    // ===== Login versi boolean: true kalau username dan password cocok =====
+    public static boolean login(String username, String password){
+        return loginUser(username, password) != null;
+    }
+
+    // ===== Cek apakah user yang sedang login adalah admin (USR001) =====
+    public static boolean isAdmin(User u){
+        return u != null && ADMIN_ID.equals(u.getIdUser());
     }
 
     // ===== SUBMENU DATA USER (dipanggil dari Main) =====
