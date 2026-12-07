@@ -3,8 +3,6 @@ import java.sql.*;
 import java.util.Scanner;
 import model.Layanan;
 
-// Letakkan file ini di folder src, sejajar dengan App.java, util.java, dan UserDAO.java.
-// Koneksi memakai util.url, sama seperti di UserDAO.
 public class layanandao {
 
     // ===== Menampilkan semua layanan =====
