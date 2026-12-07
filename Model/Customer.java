@@ -1,4 +1,6 @@
-public class customer {
+package model;
+
+public class Pelanggan {
     private String idPelanggan;
     private String nama;
     private String noTelepon;
@@ -43,6 +45,12 @@ public class customer {
         this.alamat = alamat;
     }
 
+    @Override
+    public String toString() {
+        return "| " + idPelanggan + " | " + nama + " | " + noTelepon + " | " + alamat + " |";
+    }
+
+    // Menampilkan data satu pelanggan (beberapa baris)
     public void tampilkanData() {
         System.out.println("ID Pelanggan : " + idPelanggan);
         System.out.println("Nama         : " + nama);
@@ -50,4 +58,3 @@ public class customer {
         System.out.println("Alamat       : " + alamat);
     }
 }
-
